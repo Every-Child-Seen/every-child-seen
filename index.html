@@ -21,7 +21,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-vis
 .hero{background:linear-gradient(112deg,#edf4ec 0%,#f9f6ec 72%,#f4e9db 100%);border:1px solid #e4e9dc;border-radius:25px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:center;padding:30px 34px;overflow:hidden;position:relative}
 .eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:850;display:flex;align-items:center;gap:8px}.eyebrow:before{content:"";width:22px;height:2px;background:var(--coral);display:inline-block}
 .hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(32px,4.5vw,48px);line-height:1.07;letter-spacing:-1.2px;margin:12px 0 12px;color:var(--forest);max-width:610px}
-.hero p{color:#66756c;max-width:570px;font-size:15px;margin:0 0 20px}
+.hero p{color:#66756c;max-width:570px;font-size:15px;margin:0 0 20px}.hero .origin-line{font-size:11px;color:#557565;font-weight:700;margin-top:-10px;margin-bottom:18px}
 .hero-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 17px;background:var(--green);color:white;font-weight:750;font-size:13px;box-shadow:0 5px 12px rgba(45,116,93,.12);transition:transform .15s,background .15s}.btn:hover{background:#205d49;transform:translateY(-1px)}.btn.soft{background:#fff;color:var(--green);border:1px solid #dbe6dc;box-shadow:none}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}.hero-art{width:100%;max-width:320px;justify-self:end}.art-caption{font-size:10px;color:#7c897f;text-align:right;margin-top:-2px}
 .workspace{display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px;align-items:start;margin-top:22px}
 .sidebar{background:#fff;border:1px solid var(--line);border-radius:19px;padding:13px;box-shadow:var(--shadow);position:sticky;top:18px}
@@ -81,6 +81,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-vis
    <div class="eyebrow">Inclusive learning begins with noticing</div>
    <h1>Every child deserves<br>a way to be seen.</h1>
    <p>A thoughtful classroom companion that helps educators notice patterns, explore practical support and make room for different ways of learning.</p>
+   <p class="origin-line">Developed in Akwa Ibom, Nigeria, for inclusive classrooms across Nigeria and beyond.</p>
    <div class="hero-actions"><button class="btn" id="hero-start">Begin with a learner <span aria-hidden="true">↗</span></button><button class="btn soft" id="hero-adapt">Explore lesson adaptations</button></div>
   </div>
   <div>
@@ -152,10 +153,10 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-vis
    <div class="panel hidden" id="page-adapt">
     <div class="panel-head"><div><div class="section-mini">Step 03 · Adapt</div><h2>More than one way to learn</h2><p>Explore different ways a lesson can be presented to support participation.</p></div><span class="screen-label">Prototype screen</span></div>
     <div class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><span>Use generic teaching content only. Do not paste learner records or personal information. The three outputs are fixed illustrative examples, not AI-generated recommendations.</span></div>
-    <div class="form-field"><label for="lesson">Lesson text or learning objective</label><textarea id="lesson" placeholder="Example: Plants need water, light and air to grow."></textarea></div>
-    <div class="action-row"><button class="btn" id="show-adaptations">Explore the three pathways →</button></div>
-    <div id="adapt-results" class="hidden">
-     <p class="small" id="lesson-preview"></p>
+    <div class="form-field"><label for="lesson">Optional lesson text or learning objective</label><textarea id="lesson" placeholder="You may enter a lesson topic to keep with your exploration, e.g. Plants need water, light and air to grow."></textarea><span class="helper">The current pathways are fixed examples. They do not yet rewrite or transform entered lesson text.</span></div>
+    <div class="action-row"><button class="btn" id="show-adaptations">Use the example pathways →</button></div>
+    <div id="adapt-results">
+     <p class="small" id="lesson-preview">Example lesson: Plants need water, light and air to grow. The pathways below are fixed illustrations, not automatic rewrites of lesson content.</p>
      <div class="tabs"><button class="active" data-adapt="simple">Simplified & dyslexia-friendly</button><button data-adapt="visual">Visual supports</button><button data-adapt="extend">Deeper exploration</button></div>
      <div class="adapt-grid">
       <div class="lesson-visual"><svg viewBox="0 0 160 160" role="img" aria-label="Illustration of a growing plant with sunlight and water"><circle cx="118" cy="35" r="20" fill="#edc875"/><path d="M118 7v-6M118 69v-6M90 35h-7M153 35h-7M98 15l-5-5M139 56l-5-5M138 15l5-5" stroke="#dcae4b" stroke-width="3" stroke-linecap="round"/><path d="M78 135V73" stroke="#668d68" stroke-width="6" stroke-linecap="round"/><path d="M78 92C36 94 37 58 37 58s39-6 41 34ZM78 78c2-42 43-39 43-39s2 38-43 39Z" fill="#93b18d"/><path d="M47 138h62l-8 14H55z" fill="#be8b69"/><path d="M29 23c-10 13-10 19 0 23 10-4 10-10 0-23Z" fill="#8eb6c4"/><path d="M29 54v12" stroke="#8eb6c4" stroke-width="3" stroke-linecap="round"/></svg></div>
@@ -166,11 +167,11 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-vis
    <div class="panel hidden" id="page-grow">
     <div class="panel-head"><div><div class="section-mini">Step 04 · Grow</div><h2>Learning is a journey</h2><p>A future space for reflection, follow-up and growth.</p></div><span class="screen-label">Prototype screen</span></div>
     <div class="grow-card"><div><h3>Something thoughtful is growing.</h3><p>Grow is reserved for future teacher reflection, follow-up and review of what helps each learner thrive. It will be co-designed with educators and inclusion practitioners.</p><span class="screen-label">Coming soon</span></div><svg viewBox="0 0 180 170" role="img" aria-label="Illustration of a plant growing"><path d="M91 143V60" stroke="#688f6e" stroke-width="6" stroke-linecap="round"/><path d="M91 91C49 93 48 53 48 53s39-5 43 38ZM91 72c1-41 45-39 45-39s-1 38-45 39Z" fill="#94b58f"/><path d="M52 143h79l-12 18H64z" fill="#c28f6b"/><circle cx="34" cy="35" r="12" fill="#e8c46e"/><path d="M34 12v-6M34 64v-6M11 35H5M63 35h-6" stroke="#d5a84e" stroke-width="3" stroke-linecap="round"/></svg></div>
-    <div class="disclaimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.5 7.5 9.5 4.5-2 7.5-5 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Any future learner-information features will require clear governance, consent, data protection and safeguarding protections before field testing.</span></div>
+    <div class="disclaimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.5 7.5 9.5 4.5-2 7.5-5 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Language roadmap: English is the prototype language. Nigerian Pidgin and Ibibio are proposed for future co-design and localisation. Any future learner-information features will require clear governance, consent, data protection and safeguarding protections before field testing.</span></div>
    </div>
   </section>
  </div>
- <div class="footer"><span>Every Child Seen · Prototype for discussion and usability testing</span><span>No backend · No accounts · No photographs · No stored learner records</span></div>
+ <div class="footer"><span>Every Child Seen · Prototype for discussion and usability testing</span><span><a href="https://github.com/Every-Child-Seen/every-child-seen" target="_blank" rel="noopener noreferrer">View the open-source project on GitHub ↗</a></span><span>No backend · No accounts · No photographs · No stored learner records</span></div>
 </main>
 <script>
 const prompts=[
@@ -232,11 +233,14 @@ function showAdaptation(){
 }
 $$("[data-adapt]").forEach(b=>b.addEventListener("click",()=>{pathway=b.dataset.adapt;$$("[data-adapt]").forEach(x=>x.classList.toggle("active",x===b));showAdaptation();}));
 $("#show-adaptations").addEventListener("click",()=>{
- const lesson=$("#lesson").value.trim();if(!lesson){$("#lesson").focus();return;}
- $("#lesson-preview").textContent="Lesson / objective supplied: "+lesson+" · The following are fixed example pathways to illustrate differentiation.";
- $("#adapt-results").classList.remove("hidden");pathway="simple";
- $$("[data-adapt]").forEach(x=>x.classList.toggle("active",x.dataset.adapt==="simple"));showAdaptation();
+ const lesson=$("#lesson").value.trim();
+ $("#lesson-preview").textContent=lesson
+ ? "Lesson / objective noted: "+lesson+" · These fixed pathways illustrate possible approaches; they do not automatically rewrite the lesson."
+ : "Example lesson: Plants need water, light and air to grow. These fixed pathways illustrate possible approaches; they do not automatically rewrite the lesson.";
+ pathway="simple";
+ $("[data-adapt]").forEach(x=>x.classList.toggle("active",x.dataset.adapt==="simple"));showAdaptation();
 });
+showAdaptation();
 </script>
 </body>
 </html>
