@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b35">
+<title>Every Child Seen | Prototype</title>
+<style>
+:root{--ink:#19362f;--muted:#65766f;--green:#176b57;--pale:#e2f2eb;--paper:#f6f8f5;--line:#dce5df;--white:#fff;--gold:#f2d18a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#123b35;color:white;padding:16px max(20px,calc((100vw - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.3px}.flag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;border-radius:20px;padding:5px 10px;background:var(--gold);color:#4a3918}
+main{max-width:1080px;margin:30px auto;padding:0 20px 50px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--green);font-weight:800}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:7px 0}h2{font-size:22px;line-height:1.2;margin:0 0 6px}h3{font-size:16px;margin:0 0 6px}p{color:var(--muted);margin:5px 0}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;margin-top:23px;align-items:start}
+nav,.panel{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 10px 30px #15372d0d}
+nav{padding:10px;position:sticky;top:16px}nav button{display:block;width:100%;border:0;background:transparent;color:var(--muted);font-weight:750;text-align:left;padding:11px 12px;border-radius:10px;margin:2px 0}nav button.active{background:var(--pale);color:var(--green)}nav button:disabled{opacity:.55;cursor:not-allowed}nav small{display:block;font-size:11px;font-weight:500}
+.panel{padding:23px;min-width:0}.head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:18px}.screen-tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--green);background:var(--pale);padding:5px 9px;border-radius:20px;white-space:nowrap}
+.notice{padding:12px 14px;background:#fff8e7;border:1px solid #eedfb8;color:#68531f;border-radius:12px;margin:14px 0;font-size:13px}.alert{background:#f9ebe7;border-color:#edcec4;color:#754236}
+.learners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.learner{border:1px solid var(--line);border-radius:13px;padding:15px;background:white;text-align:left;color:var(--ink)}.learner:hover,.learner:focus{border-color:var(--green);outline:2px solid var(--pale)}.learner strong{display:block;font-size:18px}.small{font-size:12px;color:var(--muted)}
+.btn{border:0;border-radius:10px;background:var(--green);color:white;font-weight:750;padding:10px 15px}.btn.secondary{background:var(--pale);color:var(--green)}.btn.ghost{background:white;border:1px solid var(--line);color:var(--ink)}.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px}
+.field{margin:15px 0}.field label{display:block;font-weight:750;margin-bottom:6px}.field textarea,.field select{display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:82px;resize:vertical}
+.observation{padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0}.observation strong{display:block;margin-bottom:8px}.choices{display:flex;gap:7px;flex-wrap:wrap}.choice{border:1px solid var(--line);border-radius:30px;padding:6px 11px;background:#fff;color:var(--muted);font-size:13px}.choice[aria-pressed="true"]{background:var(--pale);border-color:var(--green);color:var(--green);font-weight:800}
+.summary{background:#f1f7f3;border-radius:12px;padding:15px;margin:14px 0}.support{background:#f8faf8;border-left:3px solid var(--green);border-radius:0 9px 9px 0;padding:11px 13px;margin:8px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.tabs button{border:1px solid var(--line);border-radius:30px;padding:8px 12px;background:#fff;color:var(--muted);font-weight:700}.tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.output{border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:12px}.sample{padding:13px;border-radius:9px;background:#f6f9f6;margin:9px 0;color:var(--ink)}.hidden{display:none!important}
+footer{max-width:1080px;margin:auto;padding:0 20px 28px;color:var(--muted);font-size:12px}
+@media(max-width:720px){main{margin:23px auto}.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}nav button{text-align:center;font-size:12px;padding:9px 3px}nav small{font-size:9px}.panel{padding:17px}.head{display:block}.screen-tag{display:inline-block;margin-top:8px}.learners{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ &nbsp; Every Child Seen</div><span class="flag">Prototype · sample data</span></header>
+<main>
+<div class="eyebrow">A classroom support companion</div>
+<h1>Notice the learner.<br>Open up possibility.</h1>
+<p>A practical reflection tool to help teachers notice patterns and consider inclusive classroom supports.</p>
+<div class="layout">
+<nav aria-label="Prototype navigation">
+<button class="active" data-page="class">Class list<small>Choose a sample learner</small></button>
+<button data-page="notice">Notice<small>Record observations</small></button>
+<button data-page="adapt">Adapt<small>Differentiate a lesson</small></button>
+<button data-page="grow">Grow<small>Coming soon</small></button>
+</nav>
+<section>
+<div class="panel" id="page-class">
+<div class="head"><div><h2>Class list</h2><p>Select an anonymous sample learner to begin.</p></div><span class="screen-tag">Prototype screen</span></div>
+<div class="notice">Privacy by design: this demo uses fictional learner codes only. Do not enter real children’s names, photographs or identifying information.</div>
+<div class="learners">
+<button class="learner" data-learner="Learner 01"><strong>Learner 01</strong><span class="small">Sample profile · no identifying details</span></button>
+<button class="learner" data-learner="Learner 02"><strong>Learner 02</strong><span class="small">Sample profile · no identifying details</span></button>
+<button class="learner" data-learner="Learner 03"><strong>Learner 03</strong><span class="small">Sample profile · no identifying details</span></button>
+<button class="learner" data-learner="Learner 04"><strong>Learner 04</strong><span class="small">Sample profile · no identifying details</span></button>
+</div>
+<div class="actions"><button class="btn secondary" id="start-notice">Start an observation</button><span class="small">Notice · Adapt · Grow</span></div>
+</div>
+
+<div class="panel hidden" id="page-notice">
+<div class="head"><div><h2>Notice</h2><p>Record what you observe, without labelling the learner.</p></div><span class="screen-tag">Prototype screen</span></div>
+<div class="field"><label for="learner-select">Sample learner</label><select id="learner-select"><option>Learner 01</option><option>Learner 02</option><option>Learner 03</option><option>Learner 04</option></select></div>
+<div id="observations"></div>
+<div class="field"><label for="notes">Brief context note <span class="small">(optional; keep anonymous)</span></label><textarea id="notes" maxlength="240" placeholder="For example: noticed during independent reading this week…"></textarea></div>
+<div class="actions"><button class="btn" id="create-summary">Create observation summary</button><button class="btn ghost" id="clear-observations">Clear</button></div>
+</div>
+
+<div class="panel hidden" id="page-profile">
+<div class="head"><div><h2>Observation summary</h2><p id="profile-learner">Sample learner</p></div><span class="screen-tag">Prototype screen</span></div>
+<div class="notice">This is not a diagnosis. A trained adult decides. Observations alone cannot establish a learning difference or clinical condition.</div>
+<div class="summary" id="profile-summary"></div>
+<h3>Classroom supports to consider</h3><div id="supports"></div>
+<div class="notice alert hidden" id="referral"><strong>Consider a conversation with the school’s inclusion lead or an appropriate specialist.</strong><br>This is a prompt for a trained adult to consider context, patterns over time, learner voice and family partnership. It is not an automatic referral.</div>
+<div class="field"><label for="teacher-edit">Teacher review / edits</label><textarea id="teacher-edit" placeholder="Edit the summary or add classroom context…"></textarea></div>
+<div class="actions"><button class="btn" id="accept">Accept</button><button class="btn secondary" id="save-edit">Save edits</button><button class="btn ghost" id="dismiss">Dismiss</button></div>
+<p id="review-status" role="status" aria-live="polite"></p>
+</div>
+
+<div class="panel hidden" id="page-adapt">
+<div class="head"><div><h2>Adapt a lesson</h2><p>Enter a short lesson extract to explore three illustrative adaptations.</p></div><span class="screen-tag">Prototype screen</span></div>
+<div class="notice">Use generic teaching content only. Do not paste learner records or personal information. These are fixed demonstration examples, not AI-generated recommendations.</div>
+<div class="field"><label for="lesson">Lesson text / learning objective</label><textarea id="lesson" placeholder="Example: Plants need water, light and air to grow."></textarea></div>
+<div class="actions"><button class="btn" id="show-adaptations">Show sample adaptations</button></div>
+<div id="adapt-results" class="hidden">
+<p class="small" id="lesson-preview"></p>
+<div class="tabs"><button class="active" data-adapt="simple">Simplified & dyslexia-friendly</button><button data-adapt="visual">Visual supports</button><button data-adapt="extend">Extension</button></div>
+<div class="output" id="adapt-output"></div>
+</div>
+</div>
+
+<div class="panel hidden" id="page-grow">
+<div class="head"><div><h2>Grow</h2><p>Support that develops with thoughtful practice.</p></div><span class="screen-tag">Prototype screen</span></div>
+<div class="summary"><h3>Coming soon</h3><p>This part of Every Child Seen is reserved for future teacher reflection, follow-up and review of what helps each learner thrive.</p></div>
+<p>It will be co-designed with educators and inclusion practitioners. Any future learner information features will require clear governance, consent, privacy and safeguarding protections before field testing.</p>
+</div>
+</section>
+</div>
+</main>
+<footer>Every Child Seen · Prototype for discussion and usability testing · No backend, accounts, camera, analytics or external network calls. Interactions are temporary and reset on refresh. Do not enter real learner data.</footer>
+<script>
+const items=[
+["copy","Difficulty copying from the board"],
+["letters","Mixes up b and d"],
+["finish","Finishes tasks quickly and seems bored"],
+["group","Withdraws or becomes upset during group work"],
+["focus","Finds it difficult to sit still or sustain focus"]
+];
+const levels=["Rarely","Sometimes","Often"];
+const state={};let learner="Learner 01",adaptation="simple";
+const one=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+function page(name){
+ all("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ ["class","notice","profile","adapt","grow"].forEach(p=>one("#page-"+p).classList.toggle("hidden",p!==name));
+}
+function renderChoices(){
+ one("#observations").innerHTML=items.map(([id,label])=>'<div class="observation"><strong>'+label+'</strong><div class="choices">'+levels.map(level=>'<button type="button" class="choice" data-item="'+id+'" data-level="'+level+'" aria-pressed="'+(state[id]===level)+'">'+level+'</button>').join("")+'</div></div>').join("");
+}
+function clearForm(){Object.keys(state).forEach(k=>delete state[k]);one("#notes").value="";renderChoices();}
+renderChoices();
+all("nav [data-page]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.page==="grow")page("grow");else page(b.dataset.page);}));
+all("[data-learner]").forEach(b=>b.addEventListener("click",()=>{learner=b.dataset.learner;one("#learner-select").value=learner;page("notice");}));
+one("#start-notice").addEventListener("click",()=>page("notice"));
+one("#learner-select").addEventListener("change",e=>learner=e.target.value);
+one("#observations").addEventListener("click",e=>{
+ const b=e.target.closest("[data-item]");if(!b)return;state[b.dataset.item]=b.dataset.level;renderChoices();
+});
+one("#clear-observations").addEventListener("click",clearForm);
+one("#create-summary").addEventListener("click",()=>{
+ learner=one("#learner-select").value;
+ const chosen=items.filter(([id])=>state[id]);
+ one("#profile-learner").textContent=learner+" · teacher-reviewed observation";
+ one("#profile-summary").textContent=chosen.length
+ ? "You recorded "+chosen.length+" classroom observation(s): "+chosen.map(([id,label])=>label+" ("+state[id].toLowerCase()+")").join("; ")+"."
+ : "No observation frequencies were selected. Consider recording specific examples over time before drawing conclusions.";
+ const ideas=[];
+ if(["Sometimes","Often"].includes(state.copy))ideas.push("Provide a printed or digital copy of key board content, and check that instructions are visible.");
+ if(["Sometimes","Often"].includes(state.letters))ideas.push("Offer clear, uncluttered text and multisensory letter practice without singling the learner out.");
+ if(["Sometimes","Often"].includes(state.finish))ideas.push("Offer meaningful extension choices and opportunities for deeper exploration.");
+ if(["Sometimes","Often"].includes(state.group))ideas.push("Use predictable group roles, choice of participation and a calm way to request a pause.");
+ if(["Sometimes","Often"].includes(state.focus))ideas.push("Break work into manageable steps, include movement opportunities and give concise instructions.");
+ if(!ideas.length)ideas.push("Continue inclusive whole-class practices, gather specific examples and check in with the learner about what helps.");
+ one("#supports").innerHTML=ideas.map(s=>'<div class="support">'+s+'</div>').join("");
+ one("#referral").classList.toggle("hidden",Object.values(state).filter(v=>v==="Often").length<3);
+ one("#teacher-edit").value=one("#notes").value;
+ one("#review-status").textContent="";
+ page("profile");
+});
+one("#accept").addEventListener("click",()=>one("#review-status").textContent="Teacher accepted this sample summary. Nothing has been sent or stored.");
+one("#save-edit").addEventListener("click",()=>one("#review-status").textContent="Teacher edits noted for this demo session only. Nothing has been sent or stored.");
+one("#dismiss").addEventListener("click",()=>{clearForm();one("#review-status").textContent="Summary dismissed. You can begin a new observation.";page("notice");});
+const examples={
+ simple:{title:"Simplified & dyslexia-friendly",text:"Use short sentences, familiar words and generous spacing. Present one idea at a time. Example: “A plant needs water. A plant needs light. A plant also needs air.” Invite the learner to explain the idea in their own words."},
+ visual:{title:"Visual supports",text:"Pair each key idea with a simple drawing or labelled picture: ☀ light · 💧 water · 🌬 air. Ask learners to match each picture to the thing a plant needs, then describe what they notice."},
+ extend:{title:"Extension for deeper exploration",text:"Challenge: What might happen if a plant receives water and air but very little light? Ask learners to predict, explain their reasoning and design a fair classroom investigation."}
+};
+function renderAdapt(){
+ const a=examples[adaptation];const box=one("#adapt-output");box.replaceChildren();
+ const h=document.createElement("h3");h.textContent=a.title;
+ const body=document.createElement("div");body.className="sample";body.textContent=a.text;
+ const note=document.createElement("p");note.className="small";note.textContent="Illustrative fixed example. A teacher should review and adapt it to the lesson and learner context.";
+ box.append(h,body,note);
+}
+all("[data-adapt]").forEach(b=>b.addEventListener("click",()=>{adaptation=b.dataset.adapt;all("[data-adapt]").forEach(x=>x.classList.toggle("active",x===b));renderAdapt();}));
+one("#show-adaptations").addEventListener("click",()=>{
+ const text=one("#lesson").value.trim();if(!text){one("#lesson").focus();return;}
+ one("#lesson-preview").textContent="Lesson provided: "+text;
+ one("#adapt-results").classList.remove("hidden");adaptation="simple";
+ all("[data-adapt]").forEach(x=>x.classList.toggle("active",x.dataset.adapt==="simple"));renderAdapt();
+});
+</script>
+</body></html>
