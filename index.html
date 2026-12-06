@@ -3,166 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123b35">
-<title>Every Child Seen | Prototype</title>
+<meta name="theme-color" content="#173f35">
+<title>Every Child Seen | Classroom support prototype</title>
 <style>
-:root{--ink:#19362f;--muted:#65766f;--green:#176b57;--pale:#e2f2eb;--paper:#f6f8f5;--line:#dce5df;--white:#fff;--gold:#f2d18a}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:#123b35;color:white;padding:16px max(20px,calc((100vw - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px}
-.brand{font-weight:800;font-size:18px;letter-spacing:-.3px}.flag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;border-radius:20px;padding:5px 10px;background:var(--gold);color:#4a3918}
-main{max-width:1080px;margin:30px auto;padding:0 20px 50px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--green);font-weight:800}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:7px 0}h2{font-size:22px;line-height:1.2;margin:0 0 6px}h3{font-size:16px;margin:0 0 6px}p{color:var(--muted);margin:5px 0}
-.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;margin-top:23px;align-items:start}
-nav,.panel{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 10px 30px #15372d0d}
-nav{padding:10px;position:sticky;top:16px}nav button{display:block;width:100%;border:0;background:transparent;color:var(--muted);font-weight:750;text-align:left;padding:11px 12px;border-radius:10px;margin:2px 0}nav button.active{background:var(--pale);color:var(--green)}nav button:disabled{opacity:.55;cursor:not-allowed}nav small{display:block;font-size:11px;font-weight:500}
-.panel{padding:23px;min-width:0}.head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:18px}.screen-tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--green);background:var(--pale);padding:5px 9px;border-radius:20px;white-space:nowrap}
-.notice{padding:12px 14px;background:#fff8e7;border:1px solid #eedfb8;color:#68531f;border-radius:12px;margin:14px 0;font-size:13px}.alert{background:#f9ebe7;border-color:#edcec4;color:#754236}
-.learners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.learner{border:1px solid var(--line);border-radius:13px;padding:15px;background:white;text-align:left;color:var(--ink)}.learner:hover,.learner:focus{border-color:var(--green);outline:2px solid var(--pale)}.learner strong{display:block;font-size:18px}.small{font-size:12px;color:var(--muted)}
-.btn{border:0;border-radius:10px;background:var(--green);color:white;font-weight:750;padding:10px 15px}.btn.secondary{background:var(--pale);color:var(--green)}.btn.ghost{background:white;border:1px solid var(--line);color:var(--ink)}.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px}
-.field{margin:15px 0}.field label{display:block;font-weight:750;margin-bottom:6px}.field textarea,.field select{display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:82px;resize:vertical}
-.observation{padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0}.observation strong{display:block;margin-bottom:8px}.choices{display:flex;gap:7px;flex-wrap:wrap}.choice{border:1px solid var(--line);border-radius:30px;padding:6px 11px;background:#fff;color:var(--muted);font-size:13px}.choice[aria-pressed="true"]{background:var(--pale);border-color:var(--green);color:var(--green);font-weight:800}
-.summary{background:#f1f7f3;border-radius:12px;padding:15px;margin:14px 0}.support{background:#f8faf8;border-left:3px solid var(--green);border-radius:0 9px 9px 0;padding:11px 13px;margin:8px 0}
-.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.tabs button{border:1px solid var(--line);border-radius:30px;padding:8px 12px;background:#fff;color:var(--muted);font-weight:700}.tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
-.output{border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:12px}.sample{padding:13px;border-radius:9px;background:#f6f9f6;margin:9px 0;color:var(--ink)}.hidden{display:none!important}
-footer{max-width:1080px;margin:auto;padding:0 20px 28px;color:var(--muted);font-size:12px}
-@media(max-width:720px){main{margin:23px auto}.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}nav button{text-align:center;font-size:12px;padding:9px 3px}nav small{font-size:9px}.panel{padding:17px}.head{display:block}.screen-tag{display:inline-block;margin-top:8px}.learners{grid-template-columns:1fr}}
+:root{
+ --forest:#173f35;--green:#2d745d;--sage:#e7efe8;--mint:#f0f6f1;--cream:#fbf8f0;
+ --ink:#20362f;--muted:#6d7c74;--line:#e1e8e1;--white:#fff;--gold:#edc875;
+ --coral:#db8d70;--lilac:#e9e4f3;--blue:#e3edf2;--shadow:0 12px 35px rgba(29,61,47,.07)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f9f6;color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a8cdb5;outline-offset:2px}
+.topbar{height:72px;background:var(--forest);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1160px)/2));gap:20px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.4px}.brand-mark{width:37px;height:37px;border-radius:12px;background:#e8efe5;color:var(--forest);display:grid;place-items:center}
+.brand-mark svg{width:22px;height:22px}.top-right{display:flex;align-items:center;gap:12px}.prototype-pill{border:1px solid rgba(255,255,255,.35);color:#fff7df;border-radius:30px;padding:6px 11px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.top-caption{font-size:12px;color:#d4e3d8}
+.shell{max-width:1160px;margin:0 auto;padding:26px 22px 60px}
+.hero{background:linear-gradient(112deg,#edf4ec 0%,#f9f6ec 72%,#f4e9db 100%);border:1px solid #e4e9dc;border-radius:25px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:center;padding:30px 34px;overflow:hidden;position:relative}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:850;display:flex;align-items:center;gap:8px}.eyebrow:before{content:"";width:22px;height:2px;background:var(--coral);display:inline-block}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(32px,4.5vw,48px);line-height:1.07;letter-spacing:-1.2px;margin:12px 0 12px;color:var(--forest);max-width:610px}
+.hero p{color:#66756c;max-width:570px;font-size:15px;margin:0 0 20px}
+.hero-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 17px;background:var(--green);color:white;font-weight:750;font-size:13px;box-shadow:0 5px 12px rgba(45,116,93,.12);transition:transform .15s,background .15s}.btn:hover{background:#205d49;transform:translateY(-1px)}.btn.soft{background:#fff;color:var(--green);border:1px solid #dbe6dc;box-shadow:none}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}.hero-art{width:100%;max-width:320px;justify-self:end}.art-caption{font-size:10px;color:#7c897f;text-align:right;margin-top:-2px}
+.workspace{display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px;align-items:start;margin-top:22px}
+.sidebar{background:#fff;border:1px solid var(--line);border-radius:19px;padding:13px;box-shadow:var(--shadow);position:sticky;top:18px}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9aa69e;font-weight:800;padding:8px 10px 7px}
+.nav-btn{width:100%;border:0;background:transparent;color:#62736a;display:flex;align-items:center;gap:11px;text-align:left;border-radius:12px;padding:11px 10px;margin:2px 0;font-weight:750;font-size:13px}
+.nav-btn svg{width:19px;height:19px;flex:none;stroke:currentColor}.nav-btn.active{background:#eaf2eb;color:#28694f}.nav-btn:hover:not(.active){background:#f7f9f6}
+.nav-sub{display:block;font-size:10px;font-weight:500;color:#8a968e;margin-top:1px}
+.privacy-mini{background:#f8f6ee;border-radius:13px;padding:13px;margin-top:18px;color:#6e6a56;font-size:11px}.privacy-mini strong{display:flex;align-items:center;gap:7px;color:#625f4f;font-size:11px;margin-bottom:4px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow);min-width:0;min-height:430px}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:19px}
+.panel-head h2{font-family:Georgia,"Times New Roman",serif;font-size:28px;line-height:1.15;font-weight:500;color:var(--forest);margin:0 0 5px}
+.panel-head p{margin:0;color:var(--muted);font-size:13px}
+.screen-label{white-space:nowrap;background:#f4f0e6;color:#846b39;padding:6px 10px;border-radius:30px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:850}
+.intro-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section-mini{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#87948b;font-weight:850}
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 20px}
+.stat{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:#fcfdfb}
+.stat strong{display:block;font-family:Georgia,serif;font-size:22px;color:var(--forest);font-weight:500}.stat span{font-size:10px;color:var(--muted)}
+.privacy-note{background:#f4f7f1;border:1px solid #e4ebdf;color:#63715f;border-radius:13px;padding:12px 14px;margin:12px 0 17px;display:flex;gap:10px;align-items:flex-start;font-size:12px}
+.privacy-note svg{width:18px;height:18px;flex:none;color:#568064;margin-top:1px}
+.learners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.learner-card{position:relative;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:16px;background:white;padding:0;color:var(--ink);transition:transform .17s,border-color .17s,box-shadow .17s}
+.learner-card:hover{transform:translateY(-2px);border-color:#b9d1bd;box-shadow:0 9px 24px rgba(36,82,57,.08)}
+.learner-art{height:88px;display:flex;align-items:center;justify-content:flex-end;padding-right:17px;overflow:hidden}.learner-art svg{width:104px;height:82px}
+.learner-card:nth-child(1) .learner-art{background:#edf2e6}.learner-card:nth-child(2) .learner-art{background:#f8eee4}.learner-card:nth-child(3) .learner-art{background:#edf0f6}.learner-card:nth-child(4) .learner-art{background:#f3edf3}
+.learner-meta{padding:13px 15px 15px}.learner-meta strong{display:block;font-size:15px;color:var(--forest)}.learner-meta span{font-size:11px;color:var(--muted)}
+.open-arrow{position:absolute;right:14px;bottom:15px;color:#819086;font-size:17px}
+.form-field{margin:15px 0}.form-field label{display:block;font-size:12px;font-weight:800;color:#41584c;margin-bottom:7px}.form-field textarea,.form-field input,.form-field select{width:100%;border:1px solid #dfe7df;border-radius:11px;padding:12px 13px;color:var(--ink);background:#fff;font:inherit;font-size:13px}.form-field textarea{min-height:86px;resize:vertical}.form-field textarea::placeholder{color:#a0aaa2}
+.helper{font-size:11px;color:#8a978f;font-weight:500}
+.observation-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.observation-card{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}.observation-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}.observation-icon{width:31px;height:31px;border-radius:10px;background:#edf3ed;display:grid;place-items:center;flex:none;color:#508065;font-size:15px}.observation-top strong{font-size:12px;line-height:1.35;padding-top:2px}
+.choices{display:flex;gap:5px;flex-wrap:wrap}.choice{border:1px solid #e1e8e1;background:#fff;color:#77847b;border-radius:30px;padding:6px 9px;font-size:10px;font-weight:700}.choice[aria-pressed="true"]{border-color:#7ca98a;background:#eaf3ea;color:#2d7450}
+.action-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:17px}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.disclaimer{background:#fbf7ed;border:1px solid #eee3c9;color:#766342;border-radius:13px;padding:12px 14px;font-size:12px;margin:14px 0;display:flex;gap:9px;align-items:flex-start}.disclaimer svg{width:18px;height:18px;flex:none}
+.summary-box{background:#eff5ef;border:1px solid #e3ece1;padding:16px;border-radius:15px;margin:14px 0}.summary-box h3{font-family:Georgia,serif;color:var(--forest);font-weight:500;font-size:19px;margin:0 0 6px}.summary-box p{font-size:13px;color:#5e6f64;margin:0}
+.support-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 15px}.support-card{background:#fafbf8;border:1px solid #e8eee7;border-radius:12px;padding:12px;font-size:12px;color:#516257}.support-card span{display:block;color:#4b825d;font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.referral-prompt{background:#f7f0ec;border:1px solid #efddd3;color:#745447;border-radius:13px;padding:13px 14px;margin:14px 0;font-size:12px}.referral-prompt strong{display:block;color:#704d40;margin-bottom:3px}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.tabs button{border:1px solid var(--line);border-radius:30px;padding:8px 12px;background:white;color:#65766d;font-size:11px;font-weight:800}.tabs button.active{background:var(--forest);border-color:var(--forest);color:white}
+.adapt-grid{display:grid;grid-template-columns:170px minmax(0,1fr);gap:15px;margin-top:15px}
+.lesson-visual{border-radius:14px;background:#f0f4ea;min-height:180px;display:flex;align-items:center;justify-content:center;padding:12px}.lesson-visual svg{width:100%;max-width:150px}
+.output{background:#fbfcf9;border:1px solid var(--line);border-radius:14px;padding:16px}.output h3{font-family:Georgia,serif;font-size:20px;font-weight:500;color:var(--forest);margin:0 0 8px}.output p{font-size:13px;color:#536459;margin:0 0 10px}.output .example{background:#eff5ef;border-radius:10px;padding:12px;font-size:13px;color:#3f5749}
+.grow-card{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:14px;align-items:center;background:#f3f1f7;border:1px solid #e8e2ef;border-radius:16px;padding:19px}.grow-card h3{font-family:Georgia,serif;font-weight:500;font-size:22px;color:#4b4664;margin:0 0 6px}.grow-card p{font-size:12px;color:#6a6680}.grow-card svg{width:100%;max-width:170px}
+.hidden{display:none!important}
+.footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 3px 0;color:#8a968d;font-size:10px}.footer a{color:#64816c;text-decoration:none}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr) 240px;padding:25px}.workspace{grid-template-columns:190px minmax(0,1fr)}.observation-list{grid-template-columns:1fr}.support-list{grid-template-columns:1fr}}
+@media(max-width:650px){.topbar{height:62px;padding:0 17px}.top-caption{display:none}.shell{padding:17px 14px 35px}.hero{grid-template-columns:1fr;padding:23px 20px;border-radius:19px}.hero-art{width:180px;justify-self:end;margin-top:-8px;margin-bottom:-12px}.hero h1{font-size:34px}.hero p{font-size:13px}.workspace{grid-template-columns:1fr;gap:12px;margin-top:14px}.sidebar{position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:7px}.nav-label,.privacy-mini{display:none}.nav-btn{display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center;padding:8px 3px;font-size:10px;margin:0}.nav-btn svg{width:18px;height:18px}.nav-sub{display:none}.panel{padding:17px;border-radius:17px}.panel-head{display:block}.screen-label{display:inline-block;margin-top:8px}.panel-head h2{font-size:25px}.stat-strip{gap:6px}.stat{padding:9px}.stat strong{font-size:19px}.stat span{font-size:9px}.learners{grid-template-columns:1fr 1fr;gap:8px}.learner-art{height:67px}.learner-art svg{height:62px;width:75px}.learner-meta{padding:10px}.learner-meta strong{font-size:12px}.learner-meta span{font-size:10px}.open-arrow{right:9px;bottom:10px}.adapt-grid{grid-template-columns:1fr}.lesson-visual{min-height:105px}.lesson-visual svg{max-height:90px}.grow-card{grid-template-columns:1fr 100px;padding:14px}}
+@media(max-width:390px){.learners{grid-template-columns:1fr}.flag{font-size:9px}.brand{font-size:15px}.prototype-pill{font-size:9px}.support-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="brand">✦ &nbsp; Every Child Seen</div><span class="flag">Prototype · sample data</span></header>
-<main>
-<div class="eyebrow">A classroom support companion</div>
-<h1>Notice the learner.<br>Open up possibility.</h1>
-<p>A practical reflection tool to help teachers notice patterns and consider inclusive classroom supports.</p>
-<div class="layout">
-<nav aria-label="Prototype navigation">
-<button class="active" data-page="class">Class list<small>Choose a sample learner</small></button>
-<button data-page="notice">Notice<small>Record observations</small></button>
-<button data-page="adapt">Adapt<small>Differentiate a lesson</small></button>
-<button data-page="grow">Grow<small>Coming soon</small></button>
-</nav>
-<section>
-<div class="panel" id="page-class">
-<div class="head"><div><h2>Class list</h2><p>Select an anonymous sample learner to begin.</p></div><span class="screen-tag">Prototype screen</span></div>
-<div class="notice">Privacy by design: this demo uses fictional learner codes only. Do not enter real children’s names, photographs or identifying information.</div>
-<div class="learners">
-<button class="learner" data-learner="Learner 01"><strong>Learner 01</strong><span class="small">Sample profile · no identifying details</span></button>
-<button class="learner" data-learner="Learner 02"><strong>Learner 02</strong><span class="small">Sample profile · no identifying details</span></button>
-<button class="learner" data-learner="Learner 03"><strong>Learner 03</strong><span class="small">Sample profile · no identifying details</span></button>
-<button class="learner" data-learner="Learner 04"><strong>Learner 04</strong><span class="small">Sample profile · no identifying details</span></button>
-</div>
-<div class="actions"><button class="btn secondary" id="start-notice">Start an observation</button><span class="small">Notice · Adapt · Grow</span></div>
-</div>
-
-<div class="panel hidden" id="page-notice">
-<div class="head"><div><h2>Notice</h2><p>Record what you observe, without labelling the learner.</p></div><span class="screen-tag">Prototype screen</span></div>
-<div class="field"><label for="learner-select">Sample learner</label><select id="learner-select"><option>Learner 01</option><option>Learner 02</option><option>Learner 03</option><option>Learner 04</option></select></div>
-<div id="observations"></div>
-<div class="field"><label for="notes">Brief context note <span class="small">(optional; keep anonymous)</span></label><textarea id="notes" maxlength="240" placeholder="For example: noticed during independent reading this week…"></textarea></div>
-<div class="actions"><button class="btn" id="create-summary">Create observation summary</button><button class="btn ghost" id="clear-observations">Clear</button></div>
-</div>
-
-<div class="panel hidden" id="page-profile">
-<div class="head"><div><h2>Observation summary</h2><p id="profile-learner">Sample learner</p></div><span class="screen-tag">Prototype screen</span></div>
-<div class="notice">This is not a diagnosis. A trained adult decides. Observations alone cannot establish a learning difference or clinical condition.</div>
-<div class="summary" id="profile-summary"></div>
-<h3>Classroom supports to consider</h3><div id="supports"></div>
-<div class="notice alert hidden" id="referral"><strong>Consider a conversation with the school’s inclusion lead or an appropriate specialist.</strong><br>This is a prompt for a trained adult to consider context, patterns over time, learner voice and family partnership. It is not an automatic referral.</div>
-<div class="field"><label for="teacher-edit">Teacher review / edits</label><textarea id="teacher-edit" placeholder="Edit the summary or add classroom context…"></textarea></div>
-<div class="actions"><button class="btn" id="accept">Accept</button><button class="btn secondary" id="save-edit">Save edits</button><button class="btn ghost" id="dismiss">Dismiss</button></div>
-<p id="review-status" role="status" aria-live="polite"></p>
-</div>
-
-<div class="panel hidden" id="page-adapt">
-<div class="head"><div><h2>Adapt a lesson</h2><p>Enter a short lesson extract to explore three illustrative adaptations.</p></div><span class="screen-tag">Prototype screen</span></div>
-<div class="notice">Use generic teaching content only. Do not paste learner records or personal information. These are fixed demonstration examples, not AI-generated recommendations.</div>
-<div class="field"><label for="lesson">Lesson text / learning objective</label><textarea id="lesson" placeholder="Example: Plants need water, light and air to grow."></textarea></div>
-<div class="actions"><button class="btn" id="show-adaptations">Show sample adaptations</button></div>
-<div id="adapt-results" class="hidden">
-<p class="small" id="lesson-preview"></p>
-<div class="tabs"><button class="active" data-adapt="simple">Simplified & dyslexia-friendly</button><button data-adapt="visual">Visual supports</button><button data-adapt="extend">Extension</button></div>
-<div class="output" id="adapt-output"></div>
-</div>
-</div>
-
-<div class="panel hidden" id="page-grow">
-<div class="head"><div><h2>Grow</h2><p>Support that develops with thoughtful practice.</p></div><span class="screen-tag">Prototype screen</span></div>
-<div class="summary"><h3>Coming soon</h3><p>This part of Every Child Seen is reserved for future teacher reflection, follow-up and review of what helps each learner thrive.</p></div>
-<p>It will be co-designed with educators and inclusion practitioners. Any future learner information features will require clear governance, consent, privacy and safeguarding protections before field testing.</p>
-</div>
-</section>
-</div>
+<header class="topbar">
+ <a class="brand" href="#" aria-label="Every Child Seen home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5c1.1 4 3.3 6.2 7.3 7.3-4 1.1-6.2 3.3-7.3 7.3-1.1-4-3.3-6.2-7.3-7.3 4-1.1 6.2-3.3 7.3-7.3Z"/><path d="M18.5 2v4M16.5 4h4"/></svg></span>Every Child Seen</a>
+ <div class="top-right"><span class="top-caption">A classroom support companion</span><span class="prototype-pill">Prototype · sample data</span></div>
+</header>
+<main class="shell">
+ <section class="hero">
+  <div>
+   <div class="eyebrow">Inclusive learning begins with noticing</div>
+   <h1>Every child deserves<br>a way to be seen.</h1>
+   <p>A thoughtful classroom companion that helps educators notice patterns, explore practical support and make room for different ways of learning.</p>
+   <div class="hero-actions"><button class="btn" id="hero-start">Begin with a learner <span aria-hidden="true">↗</span></button><button class="btn soft" id="hero-adapt">Explore lesson adaptations</button></div>
+  </div>
+  <div>
+   <svg class="hero-art" viewBox="0 0 340 245" role="img" aria-label="Illustration of a teacher and two learners learning together">
+    <ellipse cx="176" cy="220" rx="145" ry="15" fill="#dce7d8"/>
+    <rect x="36" y="31" width="132" height="112" rx="13" fill="#d9e5d4"/>
+    <path d="M57 119c19-30 38-30 56-3 14-20 28-22 43-2" fill="none" stroke="#93ae91" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="93" cy="67" r="9" fill="#e4b28e"/><path d="M83 66c0-13 20-17 23-2-8-4-13-4-23 2" fill="#4b5c4b"/>
+    <rect x="75" y="78" width="37" height="42" rx="14" fill="#6d9278"/>
+    <path d="M79 93 62 108M107 92l16 13" stroke="#e4b28e" stroke-width="7" stroke-linecap="round"/>
+    <rect x="198" y="49" width="104" height="96" rx="17" fill="#f0d9bf"/>
+    <circle cx="246" cy="81" r="16" fill="#b97957"/><path d="M230 77c2-17 28-24 35-4-11-5-20-4-35 4" fill="#34453b"/>
+    <path d="M215 135c1-25 13-39 31-39 21 0 34 14 36 39" fill="#c97f65"/>
+    <path d="M243 113c-14 6-19 17-15 25" stroke="#b97957" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="159" cy="157" r="14" fill="#d99c73"/><path d="M144 155c1-17 27-22 31-3-10-4-18-3-31 3" fill="#59483e"/>
+    <path d="M132 208c1-31 9-45 27-45 20 0 28 15 29 45" fill="#e5bb59"/>
+    <path d="M144 178 120 192M178 180l20 12" stroke="#d99c73" stroke-width="8" stroke-linecap="round"/>
+    <rect x="105" y="201" width="104" height="13" rx="6" fill="#8da58b"/>
+    <rect x="113" y="186" width="62" height="9" rx="4" fill="#f7f3e7"/>
+    <path d="M227 29c10-13 30-12 39 2" stroke="#90a68d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M257 23c12 0 21 9 21 21-13 0-22-8-21-21Z" fill="#a2b99b"/>
+    <path d="M266 45c-3 8-9 12-17 12" stroke="#90a68d" stroke-width="2" fill="none"/>
+    <circle cx="311" cy="170" r="5" fill="#e1b75f"/><path d="M304 185h16" stroke="#df9678" stroke-width="4" stroke-linecap="round"/>
+   </svg>
+   <div class="art-caption">Illustration · no photographs of children</div>
+  </div>
+ </section>
+ <div class="workspace">
+  <nav class="sidebar" aria-label="Prototype navigation">
+   <div class="nav-label">Explore</div>
+   <button class="nav-btn active" data-page="class"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="3" y="13" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/></svg><span>Class list</span><span class="nav-sub">Learner overview</span></button>
+   <button class="nav-btn" data-page="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a7 7 0 0 0-4 12.7c.8.6 1 1.2 1 2.3h6c0-1.1.2-1.7 1-2.3A7 7 0 0 0 12 3Z"/><path d="M9.5 21h5M10 18h4"/></svg><span>Notice</span><span class="nav-sub">Record observations</span></button>
+   <button class="nav-btn" data-page="adapt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 6h13M8 9h8M8 12h6"/></svg><span>Adapt</span><span class="nav-sub">Shape a lesson</span></button>
+   <button class="nav-btn" data-page="grow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21V10"/><path d="M12 13C4 13 4 6 4 6s8-1 8 7ZM12 10c0-7 8-7 8-7s0 7-8 7Z"/><path d="M6 21h12"/></svg><span>Grow</span><span class="nav-sub">Coming soon</span></button>
+   <div class="privacy-mini"><strong>♧ &nbsp;Privacy comes first</strong>Fictional learner codes only. No photographs, accounts or saved learner records in this demo.</div>
+  </nav>
+  <section>
+   <div class="panel" id="page-class">
+    <div class="panel-head"><div><div class="section-mini">Your classroom · sample view</div><h2>Start with a learner</h2><p>Choose a fictional profile to explore the observation experience.</p></div><span class="screen-label">Prototype screen</span></div>
+    <div class="stat-strip"><div class="stat"><strong>04</strong><span>Sample learner profiles</span></div><div class="stat"><strong>05</strong><span>Observation prompts</span></div><div class="stat"><strong>03</strong><span>Adaptation pathways</span></div></div>
+    <div class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.5 7.5 9.5 4.5-2 7.5-5 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Privacy by design.</strong> These are fictional examples. Do not enter real children's names, photographs or identifying information.</span></div>
+    <div class="intro-row"><span class="section-mini">Choose a sample profile</span><span class="small">Tap a card to begin →</span></div>
+    <div class="learners">
+     <button class="learner-card" data-learner="Learner 01"><span class="learner-art"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="24" y="13" width="64" height="56" rx="8" fill="#d3e2ce"/><path d="M37 54h38M37 45h26M37 36h31" stroke="#719477" stroke-width="4" stroke-linecap="round"/><path d="M85 25c10 2 17 12 15 23-10-1-16-11-15-23Z" fill="#8ba98a"/><path d="M91 48v18" stroke="#66876c" stroke-width="3"/><circle cx="28" cy="19" r="9" fill="#e6bf68"/></svg></span><span class="learner-meta"><strong>Learner 01</strong><span>Sample profile · no identifying details</span></span><span class="open-arrow">↗</span></button>
+     <button class="learner-card" data-learner="Learner 02"><span class="learner-art"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="28" y="19" width="58" height="46" rx="7" fill="#f1d6c0"/><path d="M37 31h40M37 41h31M37 51h35" stroke="#bd8468" stroke-width="4" stroke-linecap="round"/><path d="m86 21 15 15-6 6-15-15 6-6Z" fill="#6f8c77"/><path d="m80 27-4 16 13-7" fill="#d7a45b"/></svg></span><span class="learner-meta"><strong>Learner 02</strong><span>Sample profile · no identifying details</span></span><span class="open-arrow">↗</span></button>
+     <button class="learner-card" data-learner="Learner 03"><span class="learner-art"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M25 59c0-27 17-43 37-43s37 16 37 43v8H25v-8Z" fill="#d7dfeb"/><path d="M42 48c0-12 9-21 20-21s20 9 20 21" fill="none" stroke="#6f829f" stroke-width="4"/><circle cx="62" cy="49" r="8" fill="#e6c17c"/><path d="M31 70h63" stroke="#71869e" stroke-width="4" stroke-linecap="round"/></svg></span><span class="learner-meta"><strong>Learner 03</strong><span>Sample profile · no identifying details</span></span><span class="open-arrow">↗</span></button>
+     <button class="learner-card" data-learner="Learner 04"><span class="learner-art"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M58 68V40" stroke="#769272" stroke-width="4" stroke-linecap="round"/><path d="M58 47C27 47 31 17 31 17s29-1 27 30ZM58 39c2-28 31-25 31-25s0 27-31 25Z" fill="#a5bd9d"/><path d="M36 70h44" stroke="#b38d70" stroke-width="5" stroke-linecap="round"/><circle cx="58" cy="15" r="7" fill="#e6c17c"/></svg></span><span class="learner-meta"><strong>Learner 04</strong><span>Sample profile · no identifying details</span></span><span class="open-arrow">↗</span></button>
+    </div>
+   </div>
+   <div class="panel hidden" id="page-notice">
+    <div class="panel-head"><div><div class="section-mini">Step 01 · Notice</div><h2>What are you noticing?</h2><p>Record classroom observations, not assumptions about a learner.</p></div><span class="screen-label">Prototype screen</span></div>
+    <div class="form-field"><label for="learner-select">Sample learner</label><select id="learner-select"><option>Learner 01</option><option>Learner 02</option><option>Learner 03</option><option>Learner 04</option></select></div>
+    <div class="intro-row"><span class="section-mini">Classroom observations</span><span class="small">Choose one frequency for each</span></div>
+    <div id="observations" class="observation-list"></div>
+    <div class="form-field"><label for="notes">A little more context <span class="helper">· Optional, anonymous note</span></label><textarea id="notes" maxlength="240" placeholder="For example: noticed during independent reading this week…"></textarea></div>
+    <div class="action-row"><button class="btn" id="create-summary">Review observation summary →</button><button class="btn outline" id="clear-observations">Clear selections</button></div>
+   </div>
+   <div class="panel hidden" id="page-profile">
+    <div class="panel-head"><div><div class="section-mini">Step 02 · Reflect</div><h2>A starting point for support</h2><p id="profile-learner">Sample learner · teacher-reviewed observation</p></div><span class="screen-label">Prototype screen</span></div>
+    <div class="disclaimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><span><strong>This is not a diagnosis. A trained adult decides.</strong> Observations alone cannot establish a learning difference or clinical condition.</span></div>
+    <div class="summary-box"><h3>What has been noticed</h3><p id="profile-summary"></p></div>
+    <div class="intro-row"><span class="section-mini">Practical classroom supports</span><span class="small">Ideas to consider, not instructions</span></div>
+    <div id="supports" class="support-list"></div>
+    <div class="referral-prompt"><strong>Consider specialist referral when appropriate</strong> If patterns persist or meaningfully affect participation, discuss the observations with the school inclusion lead and family, and consider appropriate specialist guidance. This is a teacher judgement, not an automatic referral.</div>
+    <div class="form-field"><label for="teacher-edit">Teacher review <span class="helper">· Accept, edit or dismiss this reflection</span></label><textarea id="teacher-edit" placeholder="Add classroom context or revise the wording…"></textarea></div>
+    <div class="action-row"><button class="btn" id="accept">Accept reflection</button><button class="btn soft" id="save-edit">Save my edits</button><button class="btn outline" id="dismiss">Dismiss</button></div>
+    <p id="review-status" class="small" role="status" aria-live="polite"></p>
+   </div>
+   <div class="panel hidden" id="page-adapt">
+    <div class="panel-head"><div><div class="section-mini">Step 03 · Adapt</div><h2>More than one way to learn</h2><p>Explore different ways a lesson can be presented to support participation.</p></div><span class="screen-label">Prototype screen</span></div>
+    <div class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><span>Use generic teaching content only. Do not paste learner records or personal information. The three outputs are fixed illustrative examples, not AI-generated recommendations.</span></div>
+    <div class="form-field"><label for="lesson">Lesson text or learning objective</label><textarea id="lesson" placeholder="Example: Plants need water, light and air to grow."></textarea></div>
+    <div class="action-row"><button class="btn" id="show-adaptations">Explore the three pathways →</button></div>
+    <div id="adapt-results" class="hidden">
+     <p class="small" id="lesson-preview"></p>
+     <div class="tabs"><button class="active" data-adapt="simple">Simplified & dyslexia-friendly</button><button data-adapt="visual">Visual supports</button><button data-adapt="extend">Deeper exploration</button></div>
+     <div class="adapt-grid">
+      <div class="lesson-visual"><svg viewBox="0 0 160 160" role="img" aria-label="Illustration of a growing plant with sunlight and water"><circle cx="118" cy="35" r="20" fill="#edc875"/><path d="M118 7v-6M118 69v-6M90 35h-7M153 35h-7M98 15l-5-5M139 56l-5-5M138 15l5-5" stroke="#dcae4b" stroke-width="3" stroke-linecap="round"/><path d="M78 135V73" stroke="#668d68" stroke-width="6" stroke-linecap="round"/><path d="M78 92C36 94 37 58 37 58s39-6 41 34ZM78 78c2-42 43-39 43-39s2 38-43 39Z" fill="#93b18d"/><path d="M47 138h62l-8 14H55z" fill="#be8b69"/><path d="M29 23c-10 13-10 19 0 23 10-4 10-10 0-23Z" fill="#8eb6c4"/><path d="M29 54v12" stroke="#8eb6c4" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div class="output" id="adapt-output"></div>
+     </div>
+    </div>
+   </div>
+   <div class="panel hidden" id="page-grow">
+    <div class="panel-head"><div><div class="section-mini">Step 04 · Grow</div><h2>Learning is a journey</h2><p>A future space for reflection, follow-up and growth.</p></div><span class="screen-label">Prototype screen</span></div>
+    <div class="grow-card"><div><h3>Something thoughtful is growing.</h3><p>Grow is reserved for future teacher reflection, follow-up and review of what helps each learner thrive. It will be co-designed with educators and inclusion practitioners.</p><span class="screen-label">Coming soon</span></div><svg viewBox="0 0 180 170" role="img" aria-label="Illustration of a plant growing"><path d="M91 143V60" stroke="#688f6e" stroke-width="6" stroke-linecap="round"/><path d="M91 91C49 93 48 53 48 53s39-5 43 38ZM91 72c1-41 45-39 45-39s-1 38-45 39Z" fill="#94b58f"/><path d="M52 143h79l-12 18H64z" fill="#c28f6b"/><circle cx="34" cy="35" r="12" fill="#e8c46e"/><path d="M34 12v-6M34 64v-6M11 35H5M63 35h-6" stroke="#d5a84e" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="disclaimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.5 7.5 9.5 4.5-2 7.5-5 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Any future learner-information features will require clear governance, consent, data protection and safeguarding protections before field testing.</span></div>
+   </div>
+  </section>
+ </div>
+ <div class="footer"><span>Every Child Seen · Prototype for discussion and usability testing</span><span>No backend · No accounts · No photographs · No stored learner records</span></div>
 </main>
-<footer>Every Child Seen · Prototype for discussion and usability testing · No backend, accounts, camera, analytics or external network calls. Interactions are temporary and reset on refresh. Do not enter real learner data.</footer>
 <script>
-const items=[
-["copy","Difficulty copying from the board"],
-["letters","Mixes up b and d"],
-["finish","Finishes tasks quickly and seems bored"],
-["group","Withdraws or becomes upset during group work"],
-["focus","Finds it difficult to sit still or sustain focus"]
+const prompts=[
+ ["copy","Difficulty copying from the board","▤"],
+ ["letters","Mixes up b and d","b·d"],
+ ["finish","Finishes tasks quickly and seems bored","↗"],
+ ["group","Withdraws or becomes upset during group work","◎"],
+ ["focus","Finds it difficult to sit still or sustain focus","◌"]
 ];
-const levels=["Rarely","Sometimes","Often"];
-const state={};let learner="Learner 01",adaptation="simple";
-const one=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
-function page(name){
- all("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
- ["class","notice","profile","adapt","grow"].forEach(p=>one("#page-"+p).classList.toggle("hidden",p!==name));
+const levels=["Rarely","Sometimes","Often"],observed={};
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+let learner="Learner 01",pathway="simple";
+function showPage(page){$$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));["class","notice","profile","adapt","grow"].forEach(id=>$("#page-"+id).classList.toggle("hidden",id!==page));}
+function renderPrompts(){
+ $("#observations").innerHTML=prompts.map(([id,label,icon])=>'<div class="observation-card"><div class="observation-top"><span class="observation-icon">'+icon+'</span><strong>'+label+'</strong></div><div class="choices">'+levels.map(level=>'<button type="button" class="choice" data-prompt="'+id+'" data-level="'+level+'" aria-pressed="'+(observed[id]===level)+'">'+level+'</button>').join("")+'</div></div>').join("");
 }
-function renderChoices(){
- one("#observations").innerHTML=items.map(([id,label])=>'<div class="observation"><strong>'+label+'</strong><div class="choices">'+levels.map(level=>'<button type="button" class="choice" data-item="'+id+'" data-level="'+level+'" aria-pressed="'+(state[id]===level)+'">'+level+'</button>').join("")+'</div></div>').join("");
-}
-function clearForm(){Object.keys(state).forEach(k=>delete state[k]);one("#notes").value="";renderChoices();}
-renderChoices();
-all("nav [data-page]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.page==="grow")page("grow");else page(b.dataset.page);}));
-all("[data-learner]").forEach(b=>b.addEventListener("click",()=>{learner=b.dataset.learner;one("#learner-select").value=learner;page("notice");}));
-one("#start-notice").addEventListener("click",()=>page("notice"));
-one("#learner-select").addEventListener("change",e=>learner=e.target.value);
-one("#observations").addEventListener("click",e=>{
- const b=e.target.closest("[data-item]");if(!b)return;state[b.dataset.item]=b.dataset.level;renderChoices();
-});
-one("#clear-observations").addEventListener("click",clearForm);
-one("#create-summary").addEventListener("click",()=>{
- learner=one("#learner-select").value;
- const chosen=items.filter(([id])=>state[id]);
- one("#profile-learner").textContent=learner+" · teacher-reviewed observation";
- one("#profile-summary").textContent=chosen.length
- ? "You recorded "+chosen.length+" classroom observation(s): "+chosen.map(([id,label])=>label+" ("+state[id].toLowerCase()+")").join("; ")+"."
+function resetNotice(){Object.keys(observed).forEach(k=>delete observed[k]);$("#notes")&&($("#notes").value="");renderPrompts();}
+renderPrompts();
+$$(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+$$("[data-learner]").forEach(b=>b.addEventListener("click",()=>{learner=b.dataset.learner;$("#learner-select").value=learner;showPage("notice");}));
+$("#hero-start").addEventListener("click",()=>showPage("class"));
+$("#hero-adapt").addEventListener("click",()=>showPage("adapt"));
+$("#observations").addEventListener("click",e=>{const b=e.target.closest("[data-prompt]");if(!b)return;observed[b.dataset.prompt]=b.dataset.level;renderPrompts();});
+$("#learner-select").addEventListener("change",e=>learner=e.target.value);
+$("#clear-observations").addEventListener("click",resetNotice);
+$("#create-summary").addEventListener("click",()=>{
+ learner=$("#learner-select").value;
+ const chosen=prompts.filter(([id])=>observed[id]);
+ $("#profile-learner").textContent=learner+" · teacher-reviewed observation";
+ $("#profile-summary").textContent=chosen.length
+ ? "You recorded "+chosen.length+" classroom observation(s): "+chosen.map(([id,label])=>label+" ("+observed[id].toLowerCase()+")").join("; ")+"."
  : "No observation frequencies were selected. Consider recording specific examples over time before drawing conclusions.";
- const ideas=[];
- if(["Sometimes","Often"].includes(state.copy))ideas.push("Provide a printed or digital copy of key board content, and check that instructions are visible.");
- if(["Sometimes","Often"].includes(state.letters))ideas.push("Offer clear, uncluttered text and multisensory letter practice without singling the learner out.");
- if(["Sometimes","Often"].includes(state.finish))ideas.push("Offer meaningful extension choices and opportunities for deeper exploration.");
- if(["Sometimes","Often"].includes(state.group))ideas.push("Use predictable group roles, choice of participation and a calm way to request a pause.");
- if(["Sometimes","Often"].includes(state.focus))ideas.push("Break work into manageable steps, include movement opportunities and give concise instructions.");
- if(!ideas.length)ideas.push("Continue inclusive whole-class practices, gather specific examples and check in with the learner about what helps.");
- one("#supports").innerHTML=ideas.map(s=>'<div class="support">'+s+'</div>').join("");
- one("#referral").classList.toggle("hidden",Object.values(state).filter(v=>v==="Often").length<3);
- one("#teacher-edit").value=one("#notes").value;
- one("#review-status").textContent="";
- page("profile");
+ const support=[];
+ if(["Sometimes","Often"].includes(observed.copy))support.push(["Access","Provide a printed or digital copy of key board content and check that instructions are visible."]);
+ if(["Sometimes","Often"].includes(observed.letters))support.push(["Clear print","Offer uncluttered text and multisensory letter practice without singling the learner out."]);
+ if(["Sometimes","Often"].includes(observed.finish))support.push(["Challenge","Offer meaningful extension choices and opportunities for deeper exploration."]);
+ if(["Sometimes","Often"].includes(observed.group))support.push(["Belonging","Use predictable group roles, choice of participation and a calm way to request a pause."]);
+ if(["Sometimes","Often"].includes(observed.focus))support.push(["Structure","Break work into manageable steps, include movement opportunities and give concise instructions."]);
+ if(!support.length)support.push(["Keep noticing","Continue inclusive whole-class practices, gather specific examples and check in with the learner about what helps."]);
+ $("#supports").innerHTML=support.map(([tag,text])=>'<div class="support-card"><span>'+tag+'</span>'+text+'</div>').join("");
+ $("#teacher-edit").value=$("#notes").value;
+ $("#review-status").textContent="";
+ showPage("profile");
 });
-one("#accept").addEventListener("click",()=>one("#review-status").textContent="Teacher accepted this sample summary. Nothing has been sent or stored.");
-one("#save-edit").addEventListener("click",()=>one("#review-status").textContent="Teacher edits noted for this demo session only. Nothing has been sent or stored.");
-one("#dismiss").addEventListener("click",()=>{clearForm();one("#review-status").textContent="Summary dismissed. You can begin a new observation.";page("notice");});
+$("#accept").addEventListener("click",()=>$("#review-status").textContent="Reflection accepted for this demonstration. Nothing has been sent or stored.");
+$("#save-edit").addEventListener("click",()=>$("#review-status").textContent="Your revision is reflected in this demo session only. Nothing has been sent or stored.");
+$("#dismiss").addEventListener("click",()=>{resetNotice();$("#review-status").textContent="Reflection dismissed. You can begin a fresh observation.";showPage("notice");});
 const examples={
- simple:{title:"Simplified & dyslexia-friendly",text:"Use short sentences, familiar words and generous spacing. Present one idea at a time. Example: “A plant needs water. A plant needs light. A plant also needs air.” Invite the learner to explain the idea in their own words."},
- visual:{title:"Visual supports",text:"Pair each key idea with a simple drawing or labelled picture: ☀ light · 💧 water · 🌬 air. Ask learners to match each picture to the thing a plant needs, then describe what they notice."},
- extend:{title:"Extension for deeper exploration",text:"Challenge: What might happen if a plant receives water and air but very little light? Ask learners to predict, explain their reasoning and design a fair classroom investigation."}
+ simple:{title:"Simplified & dyslexia-friendly",intro:"Present one idea at a time. Use familiar words, short sentences, generous spacing and a calm page layout.",text:"A plant needs water.\nA plant needs light.\nA plant also needs air.\n\nAsk: What helps a plant grow?"},
+ visual:{title:"Visual supports",intro:"Connect each key idea to a clear image, object or action. Invite learners to match, point, draw or explain.",text:"☀  LIGHT     ·     💧  WATER     ·     🌬  AIR\n\nLook at a plant. Find the light, water and air it needs. Draw or point to each one."},
+ extend:{title:"Extension for deeper exploration",intro:"Offer choice, curiosity and a meaningful challenge that deepens the same learning objective.",text:"What might happen if a plant receives water and air but very little light?\n\nPredict. Explain your reasoning. Design a fair classroom investigation."}
 };
-function renderAdapt(){
- const a=examples[adaptation];const box=one("#adapt-output");box.replaceChildren();
+function showAdaptation(){
+ const a=examples[pathway],box=$("#adapt-output");box.replaceChildren();
  const h=document.createElement("h3");h.textContent=a.title;
- const body=document.createElement("div");body.className="sample";body.textContent=a.text;
- const note=document.createElement("p");note.className="small";note.textContent="Illustrative fixed example. A teacher should review and adapt it to the lesson and learner context.";
- box.append(h,body,note);
+ const p=document.createElement("p");p.textContent=a.intro;
+ const sample=document.createElement("div");sample.className="example";sample.style.whiteSpace="pre-line";sample.textContent=a.text;
+ box.append(h,p,sample);
 }
-all("[data-adapt]").forEach(b=>b.addEventListener("click",()=>{adaptation=b.dataset.adapt;all("[data-adapt]").forEach(x=>x.classList.toggle("active",x===b));renderAdapt();}));
-one("#show-adaptations").addEventListener("click",()=>{
- const text=one("#lesson").value.trim();if(!text){one("#lesson").focus();return;}
- one("#lesson-preview").textContent="Lesson provided: "+text;
- one("#adapt-results").classList.remove("hidden");adaptation="simple";
- all("[data-adapt]").forEach(x=>x.classList.toggle("active",x.dataset.adapt==="simple"));renderAdapt();
+$$("[data-adapt]").forEach(b=>b.addEventListener("click",()=>{pathway=b.dataset.adapt;$$("[data-adapt]").forEach(x=>x.classList.toggle("active",x===b));showAdaptation();}));
+$("#show-adaptations").addEventListener("click",()=>{
+ const lesson=$("#lesson").value.trim();if(!lesson){$("#lesson").focus();return;}
+ $("#lesson-preview").textContent="Lesson / objective supplied: "+lesson+" · The following are fixed example pathways to illustrate differentiation.";
+ $("#adapt-results").classList.remove("hidden");pathway="simple";
+ $$("[data-adapt]").forEach(x=>x.classList.toggle("active",x.dataset.adapt==="simple"));showAdaptation();
 });
 </script>
-</body></html>
+</body>
+</html>
