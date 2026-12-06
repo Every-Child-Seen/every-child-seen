@@ -16,6 +16,12 @@ Every Child Seen is an early-stage concept designed to help teachers notice clas
 
 Every Child Seen is being developed in Akwa Ibom, Nigeria, with the ambition of supporting more inclusive classroom practice across Nigeria and beyond. The current prototype is in English. Nigerian Pidgin and Ibibio are proposed for future co-design and localisation; these language versions are not yet available.
 
+## Prototype stage and interaction
+
+The project stage is **Working prototype**: selecting observation frequencies changes the reflection summary and relevant classroom support suggestions. The Adapt screen provides three fixed illustrative examples; it does not yet generate or rewrite lesson content. There is no AI inference, backend, field deployment or validated outcome evidence at this stage.
+
+The experience is organised as **01 Notice → 02 Reflect → 03 Adapt → 04 Grow**. The Class list is the starting dashboard, not a numbered stage.
+
 ## What is included
 
 1. **Class list:** fictional learner codes only; no names or photographs.
@@ -47,6 +53,10 @@ Open `index.html` in a modern browser. No build tools, package installation or e
 
 Mmanti Umoh  
 [mmantiumoh@gmail.com](mailto:mmantiumoh@gmail.com)
+
+## Video walkthrough
+
+A short video walkthrough has not yet been recorded. It will be added after the next round of usability checks.
 
 ## Feedback and collaboration
 
